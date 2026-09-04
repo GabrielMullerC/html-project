@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+        <title>Lust Store</title>
+
+      </head>
+      <body>
+      
+      <header>
+        <div class="logo">Lust Store</div>
+        
+        <!-- cabeça -->
+        <nav>
+          <ul>
+            <li><a href="#home">Inicio</a></li>
+            <li><a href="#roupas">Roupas</a></li>
+            <li><a href="#options">Opções</a></li>
+            <li><a href="#deals">Ajuda</a></li>
+          </ul>
+        </nav>
+      
+        <!-- botao login -->
+          <button class="login-btn">Log in</button>
+        </div>
+      </header>
+      
+      <div style="padding-top: 55px;" text-align="center">
+        <h1>Bem-vindo à Lust Store</h1>
+        <h5>Vitrine</h5>
+        <!-- roupas parte -->
+      </div>
+        <img src="Vitrine.webp" display="none" height="928">
+        <div id="Roupas"><h2><img src=cabide.jpg width="30px">Roupas:</h2></div>
+        <div id="produtos">
+        
+        </div><!--produtos-->
+
+        <h2><img src="carrinhosacola.jpg" width="30px">Sacola:</h2>
+        <div id="carrinho">
+        
+        </div><!--carrinho-->
+
+        <script>
+            const items = [
+                {
+                    id: 0,
+                    nome: 'Terno Azul Listrado|R$850',
+                    img: 'ternoazulriscos.avif',
+                    quantidade: 0
+                },
+                {
+                    id: 1,
+                    nome: 'Vestido Ciano|R$1100',
+                    img: 'vestidociano.avif',
+                    quantidade: 0
+                },
+                {
+                    id: 2,
+                    nome: 'Terno Marrom|R$950',
+                    img: 'ternomarrom.avif',
+                    quantidade: 0
+                },
+                {
+                    id: 3,
+                    nome: 'Vestido Preto|R$1250',
+                    img: 'vestidolongpreto.jpg',
+                    quantidade: 0
+                },
+                {
+                    id: 4,
+                    nome: 'Terno Vermelho|R$900',
+                    img: 'ternovermelho.avif',
+                    quantidade: 0
+                },
+                {
+                    id: 5,
+                    nome: 'Vestido Branco|R$1500',
+                    img: 'vestidobranco.avif',
+                    quantidade: 0
+                },
+                {
+                    id: 6,
+                    nome: 'Terno Cinza|R$870',
+                    img: 'ternocinzaroxo.avif',
+                    quantidade: 0
+                },
+                {
+                    id: 7,
+                    nome: 'Vestido Vermelho|R$1750',
+                    img: 'vestidovermelho.avif',
+                    quantidade: 0
+                },
+                {
+                    id: 8,
+                    nome: 'Terno Cinza Claro|R$900',
+                    img: 'ternocinzaclaro.avif',
+                    quantidade: 0
+                },
+                
+            ]
+
+
+            inicializarloja = () => {
+                var containerProdutos = document.getElementById('produtos');
+                items.map((val)=>{
+                    containerProdutos.innerHTML+= `
+                    
+                    <div class="produto-single">
+                        <img src="`+val.img+`" />
+                        <p>`+val.nome+`</p>
+                        <a key="`+val.id+`" href="#">Botar na Sacola!<a/>
+                        </div>
+                    
+
+                    `;
+                })
+
+            }   
+            
+            inicializarloja();
+
+
+            atualizarCarrinho = ()  => {
+                var containerCarrinho = document.getElementById('carrinho');
+                containerCarrinho.innerHTML = "";
+                items.map((val)=>{
+                    if(val.quantidade > 0){
+                    containerCarrinho.innerHTML+= `
+                    <div class="info-single-checkout">
+                    <p style="float:left;">Produto: `+val.nome+`</p>
+                    <p style="float:right;">Quantidade: `+val.quantidade+`</p>
+                    <div style="clear:both"></div>
+                    <hr>
+                        </div>
+                    `;
+                    }
+                })
+            }
+
+
+            var links = document.getElementsByTagName('a');
+
+            for(var i = 0; i < links.length; i++){
+                links[i].addEventListener("click",function(){
+                    event.preventDefault();
+                    let key = this.getAttribute('key');
+                    items[key].quantidade++;
+                    atualizarCarrinho();
+                    return false;
+                })
+
+            }
+
+
+
+
+
+
+            
+        </script>
+
+
+
+
+<footer class="footer">
+    <!-- inscrição -->
+    <div class="footer-subscribe">
+        <p>Seja o primeiro a saber de futuras novidades lust</p>
+        <form class="subscribe-form" id="subscribeForm">
+            <input type="email" placeholder="Seu e-mail" id="emailInput" required>
+            <button type="submit">Confirm</button>
+        </form>
+    </div>
+
+    <!-- links -->
+    <div class="footer-links">
+        <div class="footer-column">
+            <h4>Lust Store</h4>
+            <ul>
+                <li><a href="#">Demonstre seu valor</a></li>
+                <li><a href="#">com as roupas Lust</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Serviços ao Cliente</h4>
+            <ul>
+                <li><a href="#">Criador: Gabriel Müller </a></li>
+                <li><a href="#">Contato: 98864 ####</a></li>
+                <li><a href="#">Entrega e Devoluções</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Temos Legais</h4>
+            <ul>
+                <li><a href="#">Termos e condições legais</a></li>
+                <li><a href="#">Política de Privacidade</a></li>
+                <li><a href="#">Preferências de Cookies</a></li>
+                <li><a href="#">Condições gerais de venda</a></li>
+                <li><a href="https://maps.app.goo.gl/DwthfU89tQgjsSg8A">Site map</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- redes sociais e logo -->
+    <div class="footer-bottom">
+        <div class="social-media">
+            <span>Siga-nos:</span>
+            <a href="#">Instagram</a>
+            <span>X</span>
+            <a href="#">Facebook</a>
+        </div>
+        <div class="logo">
+            <h2>LUST</h2>
+        </div>
+    </div>
+</footer>
+
+
+<script>
+    
+    const form = document.getElementById('subscribeForm');
+    const emailInput = document.getElementById('emailInput');
+
+    
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); 
+
+        
+        const email = emailInput.value;
+
+        
+        console.log('E-mail inscrito: ' + email);
+
+        
+        alert('Obrigado por se inscrever com o e-mail: ' + email);
+
+        
+        emailInput.value = '';
+    });
+</script>
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </body>                                                              
+
+
+
+
+</html>

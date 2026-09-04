@@ -1,2 +1,2 @@
 # html-project
-A basic web page built with HTML to practice structure, semantic elements, and fundamental web development concepts.
+Projeto individual da matéria de HTML, feito em 2024, pretendo melhorar esse site, por ser meu primeiro projeto de programação, noto muitos erros hoje em dia
